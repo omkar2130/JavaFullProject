@@ -4,7 +4,7 @@ import com.om.user.service.dtos.Rating;
 import com.om.user.service.entities.User;
 import com.om.user.service.exceptions.UserNotFoundCustomException;
 import com.om.user.service.feignclients.IHotelFeignClient;
-import com.om.user.service.feignclients.IRatingFeignClinet;
+import com.om.user.service.feignclients.IRatingFeignClient;
 import com.om.user.service.repositories.UserRepository;
 import com.om.user.service.services.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ public class UserServiceImpl implements IUserService {
     UserRepository userRepository;
 
     @Autowired
-    IRatingFeignClinet ratingFeignClient;
+    IRatingFeignClient ratingFeignClient;
 
     @Autowired
     IHotelFeignClient hotelFeignClient;

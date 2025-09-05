@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: Hotel-Service
+    name: HOTEL-SERVICE
   datasource:
     url: jdbc:postgresql://localhost:5432/microservices
     username: postgres

@@ -8,9 +8,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
-@FeignClient(url = "http://localhost:8084/v1",name = "RatingService")
-public interface IRatingFeignClinet {
+@FeignClient(name = "RATINGSERVICE")
+public interface IRatingFeignClient {
 
-    @GetMapping("/getAllRatingsOfUser/{userId}")
+    @GetMapping("/v1/getAllRatingsOfUser/{userId}")
     public List<Rating> getAllRatingsOfUser(@PathVariable String userId);
 }

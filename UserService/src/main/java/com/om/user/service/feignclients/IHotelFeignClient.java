@@ -5,8 +5,8 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(url = "http://localhost:8083/v1" ,name = "Hotel-Service")
+@FeignClient(name = "HOTEL-SERVICE")
 public interface IHotelFeignClient {
-    @GetMapping("/getHotel/{hotelId}")
+    @GetMapping("/v1/getHotel/{hotelId}")
     Hotel getHotel(@PathVariable String hotelId);
 }
