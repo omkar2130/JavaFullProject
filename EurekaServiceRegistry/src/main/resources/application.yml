@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: EurekaServiceRegistry
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+Server:
+  port: 8085

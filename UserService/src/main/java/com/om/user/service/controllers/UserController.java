@@ -3,6 +3,8 @@ package com.om.user.service.controllers;
 
 import com.om.user.service.entities.User;
 import com.om.user.service.services.IUserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,12 +14,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+
 @RestController
 @RequestMapping("/v1")
 public class UserController {
 
     @Autowired
     IUserService userService;
+
+    private final Logger LOGGER= LoggerFactory.getLogger(UserController.class);
 
     @PostMapping("/createUser")
     public ResponseEntity<User> createUser(@RequestBody User user) {
@@ -32,7 +37,9 @@ public class UserController {
     }
     @GetMapping("/getUser/{userId}")
     public User getUser(@PathVariable String userId){
-        return userService.getUser(userId);
+        User user = userService.getUser(userId);
+        LOGGER.info("Rating of the user : {} ",user);
+        return user;
     }
 
     @GetMapping("getAllUser")
