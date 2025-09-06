@@ -7,6 +7,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 @FeignClient(name = "HOTEL-SERVICE")
 public interface IHotelFeignClient {
-    @GetMapping("/v1/getHotel/{hotelId}")
+    @GetMapping("/hotel/getHotel/{hotelId}")
     Hotel getHotel(@PathVariable String hotelId);
 }

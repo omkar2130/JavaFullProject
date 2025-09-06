@@ -16,7 +16,7 @@ import java.util.UUID;
 
 
 @RestController
-@RequestMapping("/v1")
+@RequestMapping("/user")
 public class UserController {
 
     @Autowired

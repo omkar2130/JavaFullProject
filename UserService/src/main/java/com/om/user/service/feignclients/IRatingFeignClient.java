@@ -11,6 +11,6 @@ import java.util.List;
 @FeignClient(name = "RATINGSERVICE")
 public interface IRatingFeignClient {
 
-    @GetMapping("/v1/getAllRatingsOfUser/{userId}")
+    @GetMapping("/rating/getAllRatingsOfUser/{userId}")
     public List<Rating> getAllRatingsOfUser(@PathVariable String userId);
 }
