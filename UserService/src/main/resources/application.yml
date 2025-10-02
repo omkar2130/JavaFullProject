@@ -6,5 +6,36 @@ spring:
     import: configserver:http://localhost:8087
   application:
     name: USER-SERVICE
-  profiles:
-    active: dev
+#  profiles:
+#    active: dev
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ratingServiceFailing:       #this is circuite breaker name
+        register-health-indicator: true
+        event-consumer-buffer-size: 10
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+        wait-duration-in-open-state: 6s
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-size: 10
+        sliding-window-type: COUNT_BASED
+  retry:
+    instances:
+      ratingServiceFailing:
+        max-attempts: 3
+        wait-duration: 5s
