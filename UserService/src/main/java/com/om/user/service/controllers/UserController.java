@@ -4,6 +4,7 @@ package com.om.user.service.controllers;
 import com.om.user.service.entities.User;
 import com.om.user.service.services.IUserService;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import io.github.resilience4j.retry.annotation.Retry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +42,7 @@ public class UserController {
     @GetMapping("/getUser/{userId}")
    // @CircuitBreaker(name="ratingServiceFailing", fallbackMethod = "ratingFallBackMethod")
     @Retry(name="ratingServiceFailing", fallbackMethod = "ratingFallBackMethod")
+   // @RateLimiter(name="userRateLimiter", fallbackMethod = "ratingFallBackMethod")
     public User getUser(@PathVariable String userId){
         LOGGER.info("Retry Count:{} ",retryCount);
         retryCount++;

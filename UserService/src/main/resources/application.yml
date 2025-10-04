@@ -39,3 +39,10 @@ resilience4j:
       ratingServiceFailing:
         max-attempts: 3
         wait-duration: 5s
+  ratelimiter:
+    instances:
+      userRateLimiter:
+        limit-refresh-period: 3s
+        limit-for-period: 2
+        timeout-duration: 0s
+
